@@ -62,7 +62,7 @@ _rex_ai_cancel_async() {
   if [[ -n "$_REX_AI_ASYNC_FD" ]]; then
     zle -F "$_REX_AI_ASYNC_FD" 2>/dev/null
     if { true <&$_REX_AI_ASYNC_FD } 2>/dev/null; then
-      builtin exec {_REX_AI_ASYNC_FD}<&- 2>/dev/null
+      { builtin exec {_REX_AI_ASYNC_FD}<&-; } 2>/dev/null
     fi
     _REX_AI_ASYNC_FD=""
   fi
@@ -133,7 +133,7 @@ _rex_ai_async_callback() {
   fi
 
   zle -F "$fd" 2>/dev/null
-  builtin exec {fd}<&- 2>/dev/null
+  { builtin exec {fd}<&-; } 2>/dev/null
 
   if [[ "$fd" != "$_REX_AI_ASYNC_FD" ]]; then
     return 0
